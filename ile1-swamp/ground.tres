@@ -1,0 +1,12 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://d2bht3nvx6qek"]
+
+[ext_resource type="Shader" uid="uid://d4kgtr3hew0n6" path="res://posterize.gdshader" id="1_ciub6"]
+[ext_resource type="Texture2D" uid="uid://bp3t0ixxat3m1" path="res://texture1.png" id="2_id5gw"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_ciub6")
+shader_parameter/albedo_texture = ExtResource("2_id5gw")
+shader_parameter/alpha_scissor_threshold = 0.0
+shader_parameter/palette = PackedColorArray(0.28657013, 0.57832384, 0.2078864, 1, 0.21988302, 0.44937742, 0.15817171, 1, 0.30190796, 0.61042416, 0.21762031, 1, 0.18800065, 0.38903186, 0.1313169, 1, 0.20070341, 0.41948473, 0.14752236, 1)
+shader_parameter/point_size = 0.645

@@ -1,0 +1,121 @@
+[gd_scene format=3 uid="uid://d2kmdujyxdoo4"]
+
+[ext_resource type="PackedScene" uid="uid://cpi3i631mmvny" path="res://moulin/moulin.glb" id="1_fyu15"]
+[ext_resource type="Texture2D" uid="uid://d1lsvpkwp2nwj" path="res://moulin/moulin_moulin_base.png" id="2_ofb0m"]
+[ext_resource type="Script" uid="uid://l482smdbb1ha" path="res://addons/proton_scatter/src/scatter.gd" id="2_xk381"]
+[ext_resource type="Script" uid="uid://debhq8rpry0cb" path="res://addons/proton_scatter/src/stack/modifier_stack.gd" id="3_8d8tk"]
+[ext_resource type="Texture2D" uid="uid://d2xoc80qcfwc2" path="res://moulin/moulin_moulin_base_normal.png" id="3_sdwl5"]
+[ext_resource type="Script" uid="uid://c2ev7l6a2op38" path="res://addons/proton_scatter/src/modifiers/base_modifier.gd" id="4_ofb0m"]
+[ext_resource type="Script" uid="uid://dsj5ifusomdpo" path="res://addons/proton_scatter/src/modifiers/create_inside_random.gd" id="5_sdwl5"]
+[ext_resource type="Script" uid="uid://buf5q2uvqbm1g" path="res://addons/proton_scatter/src/modifiers/randomize_transforms.gd" id="6_smmtl"]
+[ext_resource type="Script" uid="uid://p46aw0lebvkf" path="res://addons/proton_scatter/src/modifiers/relax.gd" id="7_ngl15"]
+[ext_resource type="Script" uid="uid://c5wqeck5pp3wd" path="res://addons/proton_scatter/src/modifiers/project_on_geometry.gd" id="8_buchc"]
+[ext_resource type="Script" uid="uid://dn80v084ce8yq" path="res://addons/proton_scatter/src/scatter_item.gd" id="9_fu8l4"]
+[ext_resource type="Script" uid="uid://r11ghuanxxqu" path="res://addons/proton_scatter/src/scatter_shape.gd" id="10_xsqmu"]
+[ext_resource type="Script" uid="uid://bly5pswcpe8tu" path="res://addons/proton_scatter/src/shapes/sphere_shape.gd" id="11_fsoe4"]
+[ext_resource type="LightmapGIData" uid="uid://cidek3swj8ac0" path="res://moulin/moulin2.lmbake" id="12_xk381"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_smmtl"]
+albedo_texture = ExtResource("2_ofb0m")
+metallic = 0.9
+normal_enabled = true
+normal_texture = ExtResource("3_sdwl5")
+grow_amount = 0.454
+
+[sub_resource type="Resource" id="Resource_fyu15"]
+script = ExtResource("5_sdwl5")
+amount = 4000
+restrict_height = true
+reference_frame = 1
+
+[sub_resource type="Resource" id="Resource_xk381"]
+script = ExtResource("6_smmtl")
+position = Vector3(0.15, 0.15, 0.15)
+rotation = Vector3(20, 360, 20)
+scale = Vector3(0.1, 2, 0.1)
+override_global_seed = true
+reference_frame = 2
+
+[sub_resource type="Resource" id="Resource_8d8tk"]
+script = ExtResource("7_ngl15")
+offset_step = 0.2
+consecutive_step_multiplier = 0.75
+use_computeshader = false
+restrict_height = true
+
+[sub_resource type="Resource" id="Resource_ofb0m"]
+script = ExtResource("8_buchc")
+ray_length = 5.0
+ray_offset = 5.0
+collision_mask = 2
+
+[sub_resource type="Resource" id="Resource_sdwl5"]
+script = ExtResource("3_8d8tk")
+stack = Array[ExtResource("4_ofb0m")]([SubResource("Resource_fyu15"), SubResource("Resource_xk381"), SubResource("Resource_8d8tk"), SubResource("Resource_ofb0m")])
+
+[sub_resource type="Resource" id="Resource_rm0g2"]
+script = ExtResource("11_fsoe4")
+radius = 16.90804
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_fyu15"]
+sky_top_color = Color(1, 1, 1, 1)
+ground_bottom_color = Color(0.12395205, 0.15670279, 0.20833042, 1)
+
+[sub_resource type="Sky" id="Sky_xk381"]
+sky_material = SubResource("ProceduralSkyMaterial_fyu15")
+
+[sub_resource type="Environment" id="Environment_8d8tk"]
+background_mode = 2
+sky = SubResource("Sky_xk381")
+
+[node name="moulin" unique_id=201216935 instance=ExtResource("1_fyu15")]
+
+[node name="StaticBody3D" parent="ground" parent_id_path=PackedInt32Array(2031240556) index="0" unique_id=321536614]
+collision_layer = 2
+
+[node name="Cylinder" parent="." index="86" unique_id=1410981756]
+surface_material_override/0 = SubResource("StandardMaterial3D_smmtl")
+
+[node name="Cylinder_014" parent="." index="92" unique_id=727452617]
+transform = Transform3D(0.25881907, 0.9659257, -4.222196e-08, 0, -4.3711385e-08, -1, -0.9659258, 0.25881904, -1.1313341e-08, -3.0589495, 37.36381, -13.365731)
+
+[node name="ProtonScatter" type="Node3D" parent="." index="211" unique_id=1879134385]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 11.122486, 0)
+script = ExtResource("2_xk381")
+modifier_stack = SubResource("Resource_sdwl5")
+Performance/use_chunks = true
+Performance/chunk_dimensions = Vector3(15, 15, 15)
+metadata/_custom_type_script = "uid://l482smdbb1ha"
+
+[node name="ProtonScatterItem2" type="Node3D" parent="ProtonScatter" index="0" unique_id=1889828821]
+script = ExtResource("9_fu8l4")
+proportion = 1
+source_scale_multiplier = 4.0
+path = "uid://bopgfad5lnyy8"
+metadata/_custom_type_script = "uid://dn80v084ce8yq"
+
+[node name="ScatterItem" type="Node3D" parent="ProtonScatter" index="1" unique_id=966274404]
+script = ExtResource("9_fu8l4")
+override_cast_shadow = 0
+path = "uid://bsr56ngjfhg7k"
+
+[node name="ScatterShape" type="Node3D" parent="ProtonScatter" index="2" unique_id=2125645223]
+transform = Transform3D(1, 0, -2.98023e-08, 0, 1, 0, 2.98023e-08, 0, 1, 2.854763, 0, -6.498719)
+script = ExtResource("10_xsqmu")
+shape = SubResource("Resource_rm0g2")
+
+[node name="ProtonScatterItem" type="Node3D" parent="ProtonScatter" index="3" unique_id=129336680]
+script = ExtResource("9_fu8l4")
+proportion = 0
+path = "uid://cj30jcgwegf4w"
+metadata/_custom_type_script = "uid://dn80v084ce8yq"
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." index="213" unique_id=2135576085]
+environment = SubResource("Environment_8d8tk")
+
+[node name="LightmapGI" type="LightmapGI" parent="." index="214" unique_id=1483012607]
+transform = Transform3D(0.8048434, -0.32283935, 0.49799782, 0, 0.8391046, 0.5439702, -0.5934872, -0.43781084, 0.6753478, 25.61524, 37.29634, 24.790165)
+light_data = ExtResource("12_xk381")
+
+[node name="Camera3D" type="Camera3D" parent="." index="215" unique_id=915333456]
+transform = Transform3D(0.8125441, -0.147958, 0.563809, 0, 0.9672486, 0.25383097, -0.58289975, -0.20624883, 0.7859322, 5.474678, 51.60231, -0.7024641)

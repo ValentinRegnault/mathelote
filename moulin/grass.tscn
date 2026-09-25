@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://cj30jcgwegf4w"]
+
+[ext_resource type="PackedScene" uid="uid://cx758qlbmugs1" path="res://moulin/grass.glb" id="1_mw2ei"]
+[ext_resource type="Shader" uid="uid://cc888xyn4haca" path="res://moulin/grass.gdshader" id="2_2qnaq"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_mw2ei"]
+frequency = 0.059
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_2qnaq"]
+noise = SubResource("FastNoiseLite_mw2ei")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_pmnf0"]
+render_priority = 0
+shader = ExtResource("2_2qnaq")
+shader_parameter/color = Color(0.5598912, 0.92771894, 0.52610624, 1)
+shader_parameter/color2 = Color(0.14882815, 0.33868948, 0.14034733, 1)
+shader_parameter/noise = SubResource("NoiseTexture2D_2qnaq")
+shader_parameter/noiseScale = 20.0
+
+[node name="grass" unique_id=550147250 instance=ExtResource("1_mw2ei")]
+
+[node name="Plane_001" parent="." index="0" unique_id=818360121]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.093881905, 0)
+surface_material_override/0 = SubResource("ShaderMaterial_pmnf0")

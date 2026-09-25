@@ -1,0 +1,10 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://b21s7y7fq2wss"]
+
+[ext_resource type="Texture2D" uid="uid://ctmp3ec4pqmpu" path="res://moulin/moulin_Normal_Painterly_Final_14.png" id="1_cxxn5"]
+
+[resource]
+resource_name = "Material.013"
+cull_mode = 2
+roughness = 0.5
+normal_enabled = true
+normal_texture = ExtResource("1_cxxn5")

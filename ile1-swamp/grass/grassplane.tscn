@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://bov7m86sadlnh"]
+
+[ext_resource type="PackedScene" uid="uid://i261so04vucp" path="res://grassplane.glb" id="1_qv77n"]
+[ext_resource type="ArrayMesh" uid="uid://bwahre26kllc1" path="res://grass_array_mesh.tres" id="2_qv77n"]
+
+[node name="grassplane" unique_id=1165774156 instance=ExtResource("1_qv77n")]
+
+[node name="Plane" parent="." index="0" unique_id=324588770]
+gi_mode = 2
+mesh = ExtResource("2_qv77n")

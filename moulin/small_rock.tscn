@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://bopgfad5lnyy8"]
+
+[ext_resource type="PackedScene" uid="uid://08sh7grjryyp" path="res://moulin/small_rock.blend" id="1_ih6yr"]
+
+[node name="small_rock" unique_id=2076049541 instance=ExtResource("1_ih6yr")]
+
+[node name="SmallRock" parent="." index="0" unique_id=1655040393]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0016331375, 0.0065672994, -0.014461458)

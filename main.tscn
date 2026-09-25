@@ -1,0 +1,148 @@
+[gd_scene format=3 uid="uid://dcbhybi1vlgyj"]
+
+[ext_resource type="Shader" uid="uid://do41wo1t8645d" path="res://ile1-swamp/water shader.gdshader" id="1_7mycd"]
+[ext_resource type="Texture2D" uid="uid://b3r2a31si1c4i" path="res://ile1-swamp/water normal.jpg" id="1_lquwl"]
+[ext_resource type="PackedScene" uid="uid://dx6s8pandnhfn" path="res://ile1-swamp/plant2.blend" id="2_0xm2m"]
+[ext_resource type="Texture2D" uid="uid://bp3t0ixxat3m1" path="res://texture1.png" id="2_1bvp3"]
+[ext_resource type="PackedScene" uid="uid://cjqux7oygwg3f" path="res://ile1-swamp/tree_1.tscn" id="4_1bvp3"]
+[ext_resource type="PackedScene" uid="uid://boer1g4fsxstc" path="res://ile1-swamp/ground.tscn" id="4_lquwl"]
+[ext_resource type="Script" uid="uid://l482smdbb1ha" path="res://addons/proton_scatter/src/scatter.gd" id="7_2cqfq"]
+[ext_resource type="Script" uid="uid://debhq8rpry0cb" path="res://addons/proton_scatter/src/stack/modifier_stack.gd" id="8_yaehf"]
+[ext_resource type="Script" uid="uid://c2ev7l6a2op38" path="res://addons/proton_scatter/src/modifiers/base_modifier.gd" id="9_074og"]
+[ext_resource type="Script" uid="uid://dsj5ifusomdpo" path="res://addons/proton_scatter/src/modifiers/create_inside_random.gd" id="10_cegan"]
+[ext_resource type="Script" uid="uid://buf5q2uvqbm1g" path="res://addons/proton_scatter/src/modifiers/randomize_transforms.gd" id="11_82xsv"]
+[ext_resource type="Script" uid="uid://p46aw0lebvkf" path="res://addons/proton_scatter/src/modifiers/relax.gd" id="12_getpj"]
+[ext_resource type="Script" uid="uid://c5wqeck5pp3wd" path="res://addons/proton_scatter/src/modifiers/project_on_geometry.gd" id="13_ryguw"]
+[ext_resource type="Script" uid="uid://dn80v084ce8yq" path="res://addons/proton_scatter/src/scatter_item.gd" id="14_d13ii"]
+[ext_resource type="Script" uid="uid://r11ghuanxxqu" path="res://addons/proton_scatter/src/scatter_shape.gd" id="15_1u8w0"]
+[ext_resource type="Script" uid="uid://bly5pswcpe8tu" path="res://addons/proton_scatter/src/shapes/sphere_shape.gd" id="16_0odxb"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_1bvp3"]
+size = Vector2(100, 100)
+
+[sub_resource type="Gradient" id="Gradient_lquwl"]
+colors = PackedColorArray(0.83575505, 0.8474576, 1, 1, 0.5890956, 0.5890956, 0.5890956, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_7mycd"]
+frequency = 0.0313
+
+[sub_resource type="NoiseTexture3D" id="NoiseTexture3D_272bh"]
+noise = SubResource("FastNoiseLite_7mycd")
+color_ramp = SubResource("Gradient_lquwl")
+seamless = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_lquwl"]
+render_priority = 0
+shader = ExtResource("1_7mycd")
+shader_parameter/albedo = Color(0.83232933, 0.90997434, 0.9914772, 1)
+shader_parameter/texture_albedo = ExtResource("2_1bvp3")
+shader_parameter/albedo_texture_size = Vector2i(0, 0)
+shader_parameter/point_size = 2.0000000298024
+shader_parameter/texture_shift = Vector2(0.01, 0.01)
+shader_parameter/roughness = 0.050000002375
+shader_parameter/metallic_texture_channel = Vector4(1, 0, 0, 0)
+shader_parameter/specular = 0.999999977648
+shader_parameter/metallic = 0.82999998144784
+shader_parameter/texture_emission = ExtResource("1_lquwl")
+shader_parameter/emission = Color(0, 0, 0, 1)
+shader_parameter/emission_energy = 0.1
+shader_parameter/refraction = 0.11000005272500002
+shader_parameter/refraction_texture_channel = Vector4(1, 0, 0, 0)
+shader_parameter/uv1_scale = Vector3(1, 1, 1)
+shader_parameter/uv1_offset = Vector3(0, 0, 0)
+shader_parameter/uv2_scale = Vector3(1, 1, 1)
+shader_parameter/uv2_offset = Vector3(0, 0, 0)
+shader_parameter/normal_map = ExtResource("1_lquwl")
+shader_parameter/normal_map_shift = Vector2(0.01, 0.01)
+shader_parameter/noise_texture = SubResource("NoiseTexture3D_272bh")
+shader_parameter/noise_shift = 0.01
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_lquwl"]
+sky_top_color = Color(0.28899872, 0.80514574, 0.79944813, 1)
+sky_horizon_color = Color(0.64705884, 0.8117647, 0.83137256, 1)
+ground_bottom_color = Color(0.20540664, 0.2746469, 0.19210917, 1)
+ground_horizon_color = Color(0.6485533, 0.810293, 0.82966435, 1)
+
+[sub_resource type="Sky" id="Sky_7mycd"]
+sky_material = SubResource("ProceduralSkyMaterial_lquwl")
+
+[sub_resource type="Environment" id="Environment_272bh"]
+background_mode = 2
+sky = SubResource("Sky_7mycd")
+fog_enabled = true
+fog_mode = 1
+fog_light_color = Color(0.62447625, 0.89311606, 0.48741645, 1)
+fog_density = 0.0839
+fog_aerial_perspective = 0.538
+fog_depth_curve = 6.498019
+fog_depth_begin = 30.0
+
+[sub_resource type="Resource" id="Resource_2cqfq"]
+script = ExtResource("10_cegan")
+amount = 75
+restrict_height = true
+reference_frame = 1
+
+[sub_resource type="Resource" id="Resource_yaehf"]
+script = ExtResource("11_82xsv")
+position = Vector3(0.15, 0.15, 0.15)
+rotation = Vector3(20, 360, 20)
+scale = Vector3(0.1, 0.1, 0.1)
+reference_frame = 2
+
+[sub_resource type="Resource" id="Resource_074og"]
+script = ExtResource("12_getpj")
+offset_step = 0.2
+consecutive_step_multiplier = 0.75
+use_computeshader = false
+restrict_height = true
+
+[sub_resource type="Resource" id="Resource_cegan"]
+script = ExtResource("13_ryguw")
+ray_length = 5.0
+ray_offset = 5.0
+remove_points_on_miss = false
+
+[sub_resource type="Resource" id="Resource_82xsv"]
+script = ExtResource("8_yaehf")
+stack = Array[ExtResource("9_074og")]([SubResource("Resource_2cqfq"), SubResource("Resource_yaehf"), SubResource("Resource_074og"), SubResource("Resource_cegan")])
+
+[sub_resource type="Resource" id="Resource_g8bsm"]
+script = ExtResource("16_0odxb")
+radius = 17.855148
+
+[node name="Node3D" type="Node3D" unique_id=1717588567]
+
+[node name="Water" type="MeshInstance3D" parent="." unique_id=283848464]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.0099335, 6.8237476, -2.3467312)
+mesh = SubResource("PlaneMesh_1bvp3")
+surface_material_override/0 = SubResource("ShaderMaterial_lquwl")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=482441462]
+environment = SubResource("Environment_272bh")
+
+[node name="plant2" parent="." unique_id=238881683 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.71816, 3.606674, -2.7846365)
+
+[node name="tree 1" parent="." unique_id=1251301196 instance=ExtResource("4_1bvp3")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3.585, -32.560726, 8.824915, 4.9174223)
+
+[node name="ground" parent="." unique_id=191119835 instance=ExtResource("4_lquwl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.7969265, 0)
+
+[node name="ProtonScatter" type="Node3D" parent="." unique_id=1156671375]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 12.46973, 0)
+script = ExtResource("7_2cqfq")
+modifier_stack = SubResource("Resource_82xsv")
+Performance/use_chunks = true
+Performance/chunk_dimensions = Vector3(15, 15, 15)
+metadata/_custom_type_script = "uid://l482smdbb1ha"
+
+[node name="ScatterItem" type="Node3D" parent="ProtonScatter" unique_id=1732393001]
+script = ExtResource("14_d13ii")
+path = "uid://fc3nsaebx1tq"
+
+[node name="ScatterShape" type="Node3D" parent="ProtonScatter" unique_id=1596230487]
+transform = Transform3D(1, 0, -2.98023e-08, 0, 1, 0, 2.98023e-08, 0, 1, 0, 0, 0)
+script = ExtResource("15_1u8w0")
+shape = SubResource("Resource_g8bsm")

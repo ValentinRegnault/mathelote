@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://boer1g4fsxstc"]
+
+[ext_resource type="PackedScene" uid="uid://3abd70qgjdwe" path="res://ile1-swamp/ground.blend" id="1_bvprt"]
+
+[node name="ground" unique_id=198001936 instance=ExtResource("1_bvprt")]

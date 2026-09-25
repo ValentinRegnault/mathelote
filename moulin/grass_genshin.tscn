@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://bsr56ngjfhg7k"]
+
+[ext_resource type="ArrayMesh" uid="uid://xev1kn3o0g1x" path="res://moulin/grass_genshin.obj" id="1_mvux1"]
+[ext_resource type="Shader" uid="uid://dcbqu2c5txyek" path="res://moulin/grass_genshin.gdshader" id="2_2lhtl"]
+
+[sub_resource type="Gradient" id="Gradient_2lhtl"]
+offsets = PackedFloat32Array(0, 0.5934718)
+colors = PackedColorArray(0.55564064, 0.622788, 0.18674955, 1, 0.11895808, 0.34709984, 4.813075e-08, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_ep3xt"]
+gradient = SubResource("Gradient_2lhtl")
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_2lhtl"]
+frequency = 0.0001
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_ep3xt"]
+noise = SubResource("FastNoiseLite_2lhtl")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ep3xt"]
+render_priority = 0
+shader = ExtResource("2_2lhtl")
+shader_parameter/gradient = SubResource("GradientTexture1D_ep3xt")
+shader_parameter/wind_noise = SubResource("NoiseTexture2D_ep3xt")
+shader_parameter/wind_direction = Vector2(1, 0.5)
+shader_parameter/wind_speed = 0.1
+shader_parameter/wind_strength = 0.5
+shader_parameter/wind_scale = 0.05
+
+[node name="Node3D" type="Node3D" unique_id=464567601]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1920170793]
+cast_shadow = 0
+mesh = ExtResource("1_mvux1")
+surface_material_override/0 = SubResource("ShaderMaterial_ep3xt")

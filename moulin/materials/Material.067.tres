@@ -1,0 +1,11 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://ctgx31rclatb2"]
+
+[ext_resource type="Texture2D" uid="uid://cc0c8wb64f0gw" path="res://moulin/moulin_windmill-sous-toit.png" id="1_nmpg3"]
+
+[resource]
+resource_name = "Material.067"
+cull_mode = 2
+albedo_texture = ExtResource("1_nmpg3")
+roughness = 0.859375
+normal_enabled = true
+normal_texture = ExtResource("1_nmpg3")

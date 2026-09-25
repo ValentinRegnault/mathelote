@@ -1,0 +1,12 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://1kbrc2ni61n1"]
+
+[ext_resource type="Texture2D" uid="uid://cfbu3qejbh4n1" path="res://moulin/moulin_temp_painterly_albedo_bw.png" id="1_ln61e"]
+[ext_resource type="Texture2D" uid="uid://dawf481f4c1p2" path="res://moulin/moulin_Normal_Painterly_Final_17.png" id="2_xkwh3"]
+
+[resource]
+resource_name = "Material.010"
+cull_mode = 2
+albedo_texture = ExtResource("1_ln61e")
+roughness = 0.5
+normal_enabled = true
+normal_texture = ExtResource("2_xkwh3")

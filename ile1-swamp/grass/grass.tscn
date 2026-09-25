@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://fc3nsaebx1tq"]
+
+[ext_resource type="PackedScene" uid="uid://nhnet7ti5mlv" path="res://ile1-swamp/grass/mesh.blend" id="1_b6ubw"]
+[ext_resource type="Material" uid="uid://cdmypys5m3h1x" path="res://ile1-swamp/grass/grass material.tres" id="2_jqkq1"]
+
+[node name="grass" unique_id=613809979 instance=ExtResource("1_b6ubw")]
+
+[node name="herbe" parent="." index="0" unique_id=1419677074]
+material_override = ExtResource("2_jqkq1")
+
+[node name="herbe_001" parent="." index="1" unique_id=1804996795]
+surface_material_override/0 = ExtResource("2_jqkq1")
+
+[node name="herbe_002" parent="." index="2" unique_id=640417910]
+material_override = ExtResource("2_jqkq1")
+
+[node name="herbe_003" parent="." index="3" unique_id=815884878]
+material_override = ExtResource("2_jqkq1")

@@ -1,0 +1,12 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://bvaoqsafibxc2"]
+
+[ext_resource type="Shader" uid="uid://cugd2481rb3i3" path="res://moulin/circles.gdshader" id="1_nl6jc"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_nl6jc")
+shader_parameter/center_point = Vector3(0, 0, 0)
+shader_parameter/circle_spacing = 8.0
+shader_parameter/line_thickness = 4.0
+shader_parameter/darken_percentage = 0.1
+shader_parameter/color = Color(0.7411951, 0.73540187, 0.471703, 1)

@@ -1,0 +1,8 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://cdmypys5m3h1x"]
+
+[ext_resource type="Texture2D" uid="uid://b7t5nclcjud8s" path="res://ile1-swamp/grass/grass_texture.png" id="1_q37p0"]
+
+[resource]
+transparency = 1
+cull_mode = 2
+albedo_texture = ExtResource("1_q37p0")

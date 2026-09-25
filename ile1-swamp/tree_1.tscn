@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://cjqux7oygwg3f"]
+
+[ext_resource type="PackedScene" uid="uid://mmntxvn18vy8" path="res://ile1-swamp/tree 1.blend" id="1_chop0"]
+[ext_resource type="Shader" uid="uid://d4kgtr3hew0n6" path="res://posterize.gdshader" id="2_08ejt"]
+[ext_resource type="Texture2D" uid="uid://bp3t0ixxat3m1" path="res://texture1.png" id="3_mkhs8"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_mkhs8"]
+render_priority = 0
+shader = ExtResource("2_08ejt")
+shader_parameter/albedo_texture = ExtResource("3_mkhs8")
+shader_parameter/alpha_scissor_threshold = 0.0
+shader_parameter/palette = PackedColorArray(0.46407235, 0.27213517, 0.11753114, 1, 0.51515704, 0.30411845, 0.13643733, 1, 0.41940135, 0.24303553, 0.10250991, 1, 0.33512986, 0.1897606, 0.07375858, 1, 0.10838548, 0.047912136, 0.010130034, 1)
+shader_parameter/point_size = 0.1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_2miv7"]
+render_priority = 0
+shader = ExtResource("2_08ejt")
+shader_parameter/albedo_texture = ExtResource("3_mkhs8")
+shader_parameter/alpha_scissor_threshold = 0.0
+shader_parameter/palette = PackedColorArray(0.28627452, 0.5764706, 0.20784314, 1, 0.3397449, 0.6841549, 0.24595654, 1, 0.20370576, 0.4190493, 0.14584598, 1, 0.11270759, 0.25086227, 0.07568989, 1, 0.35980693, 0.72656137, 0.25952414, 1)
+shader_parameter/point_size = 1.0
+
+[node name="tree 1" unique_id=1251301196 instance=ExtResource("1_chop0")]
+
+[node name="tree" parent="." index="0" unique_id=819983465]
+surface_material_override/0 = SubResource("ShaderMaterial_mkhs8")
+
+[node name="tree_001" parent="." index="1" unique_id=2130534069]
+surface_material_override/0 = SubResource("ShaderMaterial_mkhs8")
+
+[node name="Mball_010" parent="." index="2" unique_id=308549681]
+surface_material_override/0 = SubResource("ShaderMaterial_2miv7")

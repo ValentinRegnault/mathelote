@@ -1,0 +1,9 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://bxf7llcfljg7i"]
+
+[ext_resource type="Texture2D" uid="uid://b731w17bfqbba" path="res://moulin/moulin_Untitled.png" id="1_yswp7"]
+
+[resource]
+resource_name = "Material"
+cull_mode = 2
+albedo_texture = ExtResource("1_yswp7")
+roughness = 0.5
