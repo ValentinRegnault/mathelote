@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://dgahma7iareej"]
+
+[ext_resource type="PackedScene" uid="uid://cpi3i631mmvny" path="res://moulin/moulin.glb" id="1_5yxqt"]
+[ext_resource type="Shader" uid="uid://cugd2481rb3i3" path="res://moulin/circles.gdshader" id="2_11t6g"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_5yxqt"]
+render_priority = 0
+shader = ExtResource("2_11t6g")
+shader_parameter/center_point = Vector3(0, 0, 0)
+shader_parameter/circle_spacing = 8.0
+shader_parameter/line_thickness = 4.0
+shader_parameter/darken_percentage = 0.1
+shader_parameter/color = Color(0.7914163, 0.8356053, 0.7561755, 1)
+
+[node name="moulin" unique_id=677194215 instance=ExtResource("1_5yxqt")]
+
+[node name="Cylinder-col" parent="." index="50" unique_id=1071984490]
+material_overlay = SubResource("ShaderMaterial_5yxqt")

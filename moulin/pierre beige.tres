@@ -9,4 +9,4 @@ shader_parameter/center_point = Vector3(0, 0, 0)
 shader_parameter/circle_spacing = 8.0
 shader_parameter/line_thickness = 4.0
 shader_parameter/darken_percentage = 0.1
-shader_parameter/color = Color(0.7411951, 0.73540187, 0.471703, 1)
+shader_parameter/color = Color(0.76919085, 0.71523416, 0.582441, 1)
