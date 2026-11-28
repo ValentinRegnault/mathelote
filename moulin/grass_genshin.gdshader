@@ -23,27 +23,27 @@ vec2 rotate_uv(vec2 uv, vec2 pivot, float angle) {
 }
 
 void vertex() {
-    //// 1. Récupérer la position dans le monde de l'instance actuelle
-    //// MODEL_MATRIX[3].xyz donne la position de la racine du brin d'herbe
-    //vec3 world_pos = MODEL_MATRIX[3].xyz;
-//
-    //// 2. Calculer les coordonnées UV pour lire la texture de bruit
-    //// On combine la position XZ, l'échelle globale, et le temps pour animer
-    //vec2 noise_uv = (world_pos.xz * wind_scale) + (wind_direction * TIME * wind_speed);
-//
-    //// 3. Lire la valeur du bruit (on utilise .r pour récupérer un float entre 0.0 et 1.0)
-    //float noise_val = texture(wind_noise, noise_uv).r;
-//
-    //// 4. Créer un masque de hauteur pour ne pas bouger la base du brin
-    //// À ajuster selon l'orientation de tes UVs (ici, 0.0 est la base, 1.0 est la pointe)
-    //float height_mask = 1.0 - UV.y; 
-//
-    //// 5. Appliquer le déplacement sur les axes X et Z
-    //// On déplace les sommets dans la direction du vent, proportionnellement au bruit
-    //vec2 wind_offset = wind_direction * noise_val * wind_strength * height_mask;
-    //
-    //VERTEX.x += wind_offset.x;
-    //VERTEX.z += wind_offset.y;
+    // 1. Récupérer la position dans le monde de l'instance actuelle
+    // MODEL_MATRIX[3].xyz donne la position de la racine du brin d'herbe
+    vec3 world_pos = MODEL_MATRIX[3].xyz;
+
+    // 2. Calculer les coordonnées UV pour lire la texture de bruit
+    // On combine la position XZ, l'échelle globale, et le temps pour animer
+    vec2 noise_uv = (world_pos.xz * wind_scale) + (wind_direction * TIME * wind_speed);
+
+    // 3. Lire la valeur du bruit (on utilise .r pour récupérer un float entre 0.0 et 1.0)
+    float noise_val = texture(wind_noise, noise_uv).r;
+
+    // 4. Créer un masque de hauteur pour ne pas bouger la base du brin
+    // À ajuster selon l'orientation de tes UVs (ici, 0.0 est la base, 1.0 est la pointe)
+    float height_mask = 1.0 - UV.y; 
+
+    // 5. Appliquer le déplacement sur les axes X et Z
+    // On déplace les sommets dans la direction du vent, proportionnellement au bruit
+    vec2 wind_offset = wind_direction * noise_val * wind_strength * height_mask;
+    
+    VERTEX.x += wind_offset.x;
+    VERTEX.z += wind_offset.y;
 	
 	
 }

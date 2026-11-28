@@ -2,13 +2,10 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dpbuhnd17ggh3"
+uid="uid://dmgewwowpnnad"
 path="res://.godot/imported/moulin_windmill-axe.png-77361c25c1e1e5bdffdbb452d5f38819.ctex"
 metadata={
 "vram_texture": false
-}
-generator_parameters={
-"md5": "d1bb0f4ef368bc6597a7583632afab64"
 }
 
 [deps]
@@ -26,7 +23,7 @@ compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
 compress/normal_map=0
 compress/channel_pack=0
-mipmaps/generate=true
+mipmaps/generate=false
 mipmaps/limit=-1
 roughness/mode=0
 roughness/src_normal=""

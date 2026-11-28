@@ -2,13 +2,10 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bwfaj4bjtfnjh"
+uid="uid://dbxadw7n7a1qr"
 path="res://.godot/imported/moulin_tower-body.png-8275568f658256738a4a722a2c6cd1b8.ctex"
 metadata={
 "vram_texture": false
-}
-generator_parameters={
-"md5": "726550b918db33b0fdd9f8459ca0c9c6"
 }
 
 [deps]
@@ -26,7 +23,7 @@ compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
 compress/normal_map=0
 compress/channel_pack=0
-mipmaps/generate=true
+mipmaps/generate=false
 mipmaps/limit=-1
 roughness/mode=0
 roughness/src_normal=""

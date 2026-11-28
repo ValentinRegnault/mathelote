@@ -2,13 +2,10 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bd3pgmqsu75kt"
+uid="uid://31xwywnqdjdu"
 path="res://.godot/imported/moulin_Normal_Painterly_Final_36.png-2a771dc8853e1806b938c655d2ba75c4.ctex"
 metadata={
 "vram_texture": false
-}
-generator_parameters={
-"md5": "0c7a0649af672ca188904931d5385f2c"
 }
 
 [deps]
@@ -26,7 +23,7 @@ compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
 compress/normal_map=0
 compress/channel_pack=0
-mipmaps/generate=true
+mipmaps/generate=false
 mipmaps/limit=-1
 roughness/mode=0
 roughness/src_normal=""

@@ -2,14 +2,11 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bv6hhs8my3n64"
+uid="uid://cubkgj5jdjhah"
 path.s3tc="res://.godot/imported/cube test_Normal_Painterly_Final_2.png-3b12085ad966172a3b06485d47c2066a.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
-}
-generator_parameters={
-"md5": "23eced1e57b2a13fac6ae203e9ee86b9"
 }
 
 [deps]

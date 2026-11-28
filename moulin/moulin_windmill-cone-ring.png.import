@@ -2,13 +2,10 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://0xpg7m1reiyf"
+uid="uid://cjhjir3sthcm1"
 path="res://.godot/imported/moulin_windmill-cone-ring.png-e6d76f2ae447d95c2268612d8edd4890.ctex"
 metadata={
 "vram_texture": false
-}
-generator_parameters={
-"md5": "f6f467a7f77df7d46c2c1f933e0b88ba"
 }
 
 [deps]
@@ -26,7 +23,7 @@ compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
 compress/normal_map=0
 compress/channel_pack=0
-mipmaps/generate=true
+mipmaps/generate=false
 mipmaps/limit=-1
 roughness/mode=0
 roughness/src_normal=""

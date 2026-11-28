@@ -1,7 +1,7 @@
 [gd_resource type="StandardMaterial3D" format=3 uid="uid://qhpbdw4rnwfa"]
 
-[ext_resource type="Texture2D" uid="uid://vvsy1vgf8mg7" path="res://moulin/moulin_temp_painterly_albedo_bw_5.png" id="1_2sr3w"]
-[ext_resource type="Texture2D" uid="uid://bxqri4kb50uba" path="res://moulin/moulin_Normal_Painterly_Final_9.png" id="2_o5sy8"]
+[ext_resource type="Texture2D" uid="uid://clx7ev3r7tkvh" path="res://moulin/moulin_temp_painterly_albedo_bw_8.png" id="1_2sr3w"]
+[ext_resource type="Texture2D" uid="uid://2d2hqqs60uxh" path="res://moulin/moulin_Normal_Painterly_Final_7.png" id="2_o5sy8"]
 
 [resource]
 resource_name = "Material.066"

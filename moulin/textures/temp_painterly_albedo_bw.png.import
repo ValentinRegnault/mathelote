@@ -2,13 +2,12 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bfo73o4g87sed"
+uid="uid://ciiak78e5aa4s"
 path.s3tc="res://.godot/imported/temp_painterly_albedo_bw.png-be420e5eeb8b455ea4231e3a0fc18440.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
-generator_parameters={}
 
 [deps]
 

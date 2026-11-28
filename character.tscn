@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://dgbk2ijd5nwn8"]
+
+[ext_resource type="PackedScene" uid="uid://dtaxv302f6om6" path="res://moulin/character.glb" id="1_glpr6"]
+
+[node name="character" unique_id=604346514 instance=ExtResource("1_glpr6")]
+
+[node name="metarig" parent="." index="1" unique_id=1982840793]
+visible = false
+
+[node name="rig_001" parent="." index="3" unique_id=1464219836]
+visible = false

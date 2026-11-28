@@ -2,14 +2,11 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cgwfnhp8cwe52"
+uid="uid://jqa7een3t5mr"
 path.s3tc="res://.godot/imported/moulin_Normal_Painterly_Final_12.png-7cf852efe3fce00adcc89c3feb9fbd18.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
-}
-generator_parameters={
-"md5": "8064f8fe18be4eeb7f6b83de86edd367"
 }
 
 [deps]

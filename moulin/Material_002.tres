@@ -1,0 +1,45 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://bwi2i17e8y68y"]
+
+[ext_resource type="Shader" uid="uid://dhobpdhnngaus" path="res://default_material.gdshader" id="1_8hrfn"]
+[ext_resource type="Texture2D" uid="uid://cgxvnes65gs8h" path="res://moulin/tex/small_tower_roof.png" id="2_8hrfn"]
+[ext_resource type="Texture2D" uid="uid://e5n2y7k6igwp" path="res://moulin/moulin_Normal_Painterly_Final_3.png" id="3_3boyk"]
+
+[resource]
+resource_name = "Material.002"
+render_priority = 0
+shader = ExtResource("1_8hrfn")
+shader_parameter/input_min_grey = 200.0
+shader_parameter/input_max_grey = 255.0
+shader_parameter/output_min_grey = 240.0
+shader_parameter/output_max_grey = 255.0
+shader_parameter/albedo = Color(0.45882353, 0.32941177, 0.105882354, 1)
+shader_parameter/texture_albedo = ExtResource("2_8hrfn")
+shader_parameter/albedo_texture_size = Vector2i(0, 0)
+shader_parameter/point_size = 0.0
+shader_parameter/roughness = 0.5730000272175
+shader_parameter/metallic_texture_channel = Vector4(0, 0, 0, 0)
+shader_parameter/specular = 0.0499999988824
+shader_parameter/metallic = 0.0
+shader_parameter/emission = Color(0, 0, 0, 1)
+shader_parameter/emission_energy = 0.0
+shader_parameter/refraction = 0.0
+shader_parameter/refraction_texture_channel = Vector4(0, 0, 0, 0)
+shader_parameter/texture_normal = ExtResource("3_3boyk")
+shader_parameter/normal_scale = 1.0
+shader_parameter/rim = 0.0
+shader_parameter/rim_tint = 0.0
+shader_parameter/clearcoat = 0.0
+shader_parameter/clearcoat_roughness = 0.0
+shader_parameter/anisotropy_ratio = 0.0
+shader_parameter/ao_texture_channel = Vector4(0, 0, 0, 0)
+shader_parameter/ao_light_affect = 0.0
+shader_parameter/subsurface_scattering_strength = 0.0
+shader_parameter/backlight = Color(0, 0, 0, 1)
+shader_parameter/heightmap_scale = 0.0
+shader_parameter/heightmap_min_layers = 0
+shader_parameter/heightmap_max_layers = 0
+shader_parameter/heightmap_flip = Vector2(0, 0)
+shader_parameter/uv1_scale = Vector3(1, 1, 1)
+shader_parameter/uv1_offset = Vector3(0, 0, 0)
+shader_parameter/uv2_scale = Vector3(1, 1, 1)
+shader_parameter/uv2_offset = Vector3(0, 0, 0)

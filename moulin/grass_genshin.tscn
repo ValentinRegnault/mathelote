@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bsr56ngjfhg7k"]
 
-[ext_resource type="ArrayMesh" uid="uid://xev1kn3o0g1x" path="res://moulin/grass_genshin.obj" id="1_mvux1"]
-[ext_resource type="Shader" uid="uid://dcbqu2c5txyek" path="res://moulin/grass_genshin.gdshader" id="2_2lhtl"]
+[ext_resource type="ArrayMesh" uid="uid://dc2xksfwm172" path="res://moulin/grass_genshin.tres" id="1_2lhtl"]
+[ext_resource type="Shader" uid="uid://ba025b72gio3i" path="res://moulin/grass_genshin.gdshader" id="2_2lhtl"]
 
 [sub_resource type="Gradient" id="Gradient_2lhtl"]
 offsets = PackedFloat32Array(0, 0.5934718)
@@ -30,5 +30,5 @@ shader_parameter/wind_scale = 0.05
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1920170793]
 cast_shadow = 0
-mesh = ExtResource("1_mvux1")
+mesh = ExtResource("1_2lhtl")
 surface_material_override/0 = SubResource("ShaderMaterial_ep3xt")

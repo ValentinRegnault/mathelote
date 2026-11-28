@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://c3jeedb2tdbkc"]
+
+[ext_resource type="Shader" uid="uid://cnhxjoo30qla0" path="res://moulin/water.gdshader" id="1_n4sna"]
+[ext_resource type="Texture2D" uid="uid://cjwoal6bbm64l" path="res://moulin/water_normal.jpg" id="2_r7rpb"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_n4sna"]
+noise_type = 3
+frequency = 0.062
+
+[sub_resource type="NoiseTexture3D" id="NoiseTexture3D_r7rpb"]
+width = 512
+height = 512
+noise = SubResource("FastNoiseLite_n4sna")
+seamless = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_bt08t"]
+render_priority = 0
+shader = ExtResource("1_n4sna")
+shader_parameter/surface_color = Color(0, 0.4, 0.8, 0.5)
+shader_parameter/depth_color = Color(3.3691526e-07, 0.34312376, 0.43948153, 1)
+shader_parameter/depth_distance = 5.0
+shader_parameter/edge_color = Color(0.9365086, 0.9496693, 0.98148435, 1)
+shader_parameter/edge_scale = 0.999999977648
+shader_parameter/foam_texture = SubResource("NoiseTexture3D_r7rpb")
+shader_parameter/foam_threshold = 0.85999998077728
+shader_parameter/foam_color = Color(0.9733661, 0.8864071, 0.84343004, 1)
+shader_parameter/foam_scale = Vector2(1, 4)
+shader_parameter/foam_speed = Vector2(0, 0.01)
+shader_parameter/normal_map = ExtResource("2_r7rpb")
+shader_parameter/wave_scale = Vector2(2, 2)
+shader_parameter/wave_speed = Vector2(-0.001, 0.01)
+shader_parameter/wave_strength = 0.50999998860048
+shader_parameter/plane_fade_edge = 0.41999999061216
+shader_parameter/plane_fade_power = 1.0000000149012
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_no1fc"]
+material = SubResource("ShaderMaterial_bt08t")
+size = Vector2(1000, 1000)
+
+[node name="Water" type="Node3D" unique_id=1204448201]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=820141899]
+mesh = SubResource("PlaneMesh_no1fc")

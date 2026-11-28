@@ -47,6 +47,6 @@ void fragment() {
 	// Si mask = 1 (ligne), multiplicateur = (1.0 - darken_percentage)
 	float light_multiplier = mix(1.0, 1.0 - darken_percentage, circle_mask);
 	
-	ALBEDO = color ;
+	ALBEDO = color * light_multiplier;
 	NORMAL = NORMAL;
 }

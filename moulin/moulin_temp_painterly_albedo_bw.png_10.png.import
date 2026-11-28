@@ -2,14 +2,11 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://kmktmotqdpop"
+uid="uid://bepyx25o1ss1w"
 path.s3tc="res://.godot/imported/moulin_temp_painterly_albedo_bw.png_10.png-e6e7ad16b335808a5cb1737e4857a094.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
-}
-generator_parameters={
-"md5": "e6a8aa1301c5d0f8382f1e9413bf0709"
 }
 
 [deps]

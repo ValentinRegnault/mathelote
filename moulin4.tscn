@@ -1,0 +1,49 @@
+[gd_scene format=3 uid="uid://chrdgi8msq2w"]
+
+[ext_resource type="PackedScene" uid="uid://h7xje2dvfg45" path="res://moulin/moulin.glb" id="1_t058w"]
+[ext_resource type="Texture2D" uid="uid://gextw4a7td01" path="res://moulin/tex/Skybox.png" id="2_tmnwi"]
+[ext_resource type="PackedScene" uid="uid://c3jeedb2tdbkc" path="res://moulin/water.tscn" id="3_da4yk"]
+[ext_resource type="Texture2D" uid="uid://dsdrhgviamwdb" path="res://moulin/tex/cloud.png" id="4_igh5x"]
+
+[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_cc54y"]
+panorama = ExtResource("2_tmnwi")
+
+[sub_resource type="Sky" id="Sky_4f6bl"]
+sky_material = SubResource("PanoramaSkyMaterial_cc54y")
+
+[sub_resource type="Environment" id="Environment_ac40i"]
+background_mode = 2
+sky = SubResource("Sky_4f6bl")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4f6bl"]
+transparency = 1
+shading_mode = 0
+albedo_color = Color(1, 1, 1, 0.95686275)
+albedo_texture = ExtResource("4_igh5x")
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_pyn68"]
+material = SubResource("StandardMaterial3D_4f6bl")
+size = Vector2(2000, 1000)
+
+[node name="moulin" unique_id=1126252297 instance=ExtResource("1_t058w")]
+
+[node name="Cylinder_014" parent="." index="53" unique_id=1611495310]
+transform = Transform3D(0.25881907, 0.96592575, -4.222196e-08, 0, -4.3711385e-08, -1, -0.9659258, 0.25881904, -1.1313341e-08, -3.0589495, 37.36381, -13.365731)
+
+[node name="WorldEnvironment2" type="WorldEnvironment" parent="." index="173" unique_id=923799346]
+environment = SubResource("Environment_ac40i")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="WorldEnvironment2" index="0" unique_id=943071957]
+transform = Transform3D(-0.35683057, -0.40517545, 0.84172726, 0, 0.90104383, 0.43372813, -0.9341691, 0.15476745, -0.32151994, 250.7448, 138.1293, -102.22806)
+light_color = Color(0.72571254, 0.58150154, 0.3148991, 1)
+light_energy = 1.347
+light_bake_mode = 1
+shadow_enabled = true
+shadow_blur = 10.0
+
+[node name="Water" parent="." index="174" unique_id=1204448201 instance=ExtResource("3_da4yk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.08143234, 4.1391296, 0.018281937)
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Water" index="1" unique_id=1032134963]
+transform = Transform3D(0.8469085, 0.53173864, -2.3243034e-08, 0, -4.371139e-08, -1, -0.53173864, 0.8469085, -3.7019547e-08, -1002.7823, 84.21042, -1357.6687)
+mesh = SubResource("PlaneMesh_pyn68")

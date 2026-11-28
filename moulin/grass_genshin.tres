@@ -1,0 +1,56 @@
+[gd_resource type="ArrayMesh" format=4 uid="uid://dc2xksfwm172"]
+
+[ext_resource type="Shader" uid="uid://ba025b72gio3i" path="res://moulin/grass_genshin.gdshader" id="1_3q4a5"]
+
+[sub_resource type="Gradient" id="Gradient_8duyi"]
+colors = PackedColorArray(0.65882355, 0.7411765, 0.34509805, 1, 0.65882355, 0.7411765, 0.34509805, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_wpqnf"]
+gradient = SubResource("Gradient_8duyi")
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_3q4a5"]
+frequency = 0.0051
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_8duyi"]
+noise = SubResource("FastNoiseLite_3q4a5")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_1ad5s"]
+render_priority = 0
+shader = ExtResource("1_3q4a5")
+shader_parameter/gradient = SubResource("GradientTexture1D_wpqnf")
+shader_parameter/wind_noise = SubResource("NoiseTexture2D_8duyi")
+shader_parameter/wind_direction = Vector2(1, 0.5)
+shader_parameter/wind_speed = 0.1
+shader_parameter/wind_strength = 0.5
+shader_parameter/wind_scale = 0.05
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_ur265"]
+_surfaces = [{
+"aabb": AABB(-0.060289, -0.000477, 0, 0.126192, 1.039655, 1e-05),
+"format": 34359742465,
+"index_count": 27,
+"index_data": PackedByteArray("AAABAAIAAgABAAMAAgADAAQABAADAAUAAAAGAAEABwAGAAAABwAIAAYACQAIAAcACAAJAAoA"),
+"name": "Plane",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 11,
+"vertex_data": PackedByteArray("elBQvRCz1z4AAAAABkxgPRCz1z4AAAAAXp1jvXMOXj4AAAAAH516PXMOXj4AAAAAmfF2vdsV+rkAAAAAJ/iGPdsV+rkAAAAA+Kg/PdPcHj8AAAAAlrA2vdPcHj8AAAAADW7rPCMxUT8AAAAACYz1vCMxUT8AAAAArhHBuskDhT8AAAAA")
+}]
+blend_shape_mode = 0
+
+[resource]
+_surfaces = [{
+"aabb": AABB(-0.060289, -0.000477, 0, 0.126192, 1.039655, 1e-05),
+"attribute_data": PackedByteArray("Iy0VPBglGD9ksOI9GCUYPxvZlTsce0o/91fvPRx7Sj8//tI9lSnOPhK+dzyVKc4+CW+vPSWzWj73Ie88JbNaPozYZz33zBI4G9mVOxx7Sj/3V+89HHtKP/fMEji1/X8/L6P4PbX9fz8="),
+"format": 34359742487,
+"index_count": 27,
+"index_data": PackedByteArray("AAABAAIAAgABAAMAAAAEAAEABQAEAAAABQAGAAQABwAGAAUABgAHAAgACQAKAAsACwAKAAwA"),
+"material": SubResource("ShaderMaterial_1ad5s"),
+"name": "Plane",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 13,
+"vertex_data": PackedByteArray("elBQvRCz1z4AAAAABkxgPRCz1z4AAAAAXp1jvXMOXj4AAAAAH516PXMOXj4AAAAA+Kg/PdPcHj8AAAAAlrA2vdPcHj8AAAAADW7rPCMxUT8AAAAACYz1vCMxUT8AAAAArhHBuskDhT8AAAAAXp1jvXMOXj4AAAAAH516PXMOXj4AAAAAmfF2vdsV+rkAAAAAJ/iGPdsV+rkAAAAAsjn/f7G5/79Mxv9///8l47M5/X+wuf2/TMb/f///JeOxuf9////Y3E1G/39Mxv+/laz/f///StZpU/9/adP/v4Z0/3+F9P+/sjn/f7G5/79Mxv9///8l47I5/3+xuf+/S8YBgPz/2Jw=")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_ur265")

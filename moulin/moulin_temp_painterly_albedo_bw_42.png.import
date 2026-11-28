@@ -2,13 +2,10 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cj6yegv0pvny3"
+uid="uid://c4ylixgqxuyji"
 path="res://.godot/imported/moulin_temp_painterly_albedo_bw_42.png-017bbc11a397b5a0a9fe7ec636388a88.ctex"
 metadata={
 "vram_texture": false
-}
-generator_parameters={
-"md5": "d1dd210d6b1312cb342b56d02bd5e651"
 }
 
 [deps]
@@ -26,7 +23,7 @@ compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
 compress/normal_map=0
 compress/channel_pack=0
-mipmaps/generate=true
+mipmaps/generate=false
 mipmaps/limit=-1
 roughness/mode=0
 roughness/src_normal=""
